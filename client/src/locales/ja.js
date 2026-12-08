@@ -6,6 +6,7 @@ export default {
     orders: '注文',
     finance: '財務',
     demandForecast: '需要予測',
+    restocking: '補充発注',
     companyName: '触媒コンポーネンツ',
     subtitle: '在庫管理システム'
   },
@@ -112,6 +113,16 @@ export default {
     onTimeDelivery: '定時配達',
     itemsCount: '{count}件',
     quantity: '数量',
+    submitted: {
+      title: '送信済み発注',
+      description: '補充発注タブから送信された発注',
+      empty: '送信済みの補充発注はまだありません',
+      loadError: '送信済み発注の読み込みに失敗しました',
+      submittedOn: '送信日',
+      statusLabel: '送信済み',
+      leadTime: 'リードタイム',
+      days: '{count}日'
+    },
     table: {
       orderNumber: '注文番号',
       orderId: '注文ID',
@@ -127,6 +138,45 @@ export default {
       expectedDelivery: '予定配達日',
       actualDelivery: '実際の配達日'
     }
+  },
+
+  // Restocking
+  restocking: {
+    title: '補充発注',
+    description: '予算を設定すると、需要予測に基づいて補充品目が推奨されます',
+    budgetTitle: '利用可能な予算',
+    budgetHint: '品目は需要トレンドと不足数でランク付けされ、予算が尽きるまでその順に補充されます。',
+    tiles: {
+      budget: '予算',
+      spent: '推奨支出',
+      remaining: '残額',
+      leadTime: '発注リードタイム'
+    },
+    recommendations: '推奨品目',
+    table: {
+      item: '品目',
+      trend: 'トレンド',
+      forecast: '予測需要',
+      stock: '在庫数',
+      shortage: '不足数',
+      quantity: '発注数量',
+      unitCost: '単価',
+      lineTotal: '小計',
+      leadTime: 'リードタイム',
+      supplier: '仕入先',
+      funding: '充当'
+    },
+    full: '全量',
+    partial: '一部',
+    days: '{count}日',
+    placeOrder: '発注する',
+    placingOrder: '発注中...',
+    empty: '予算が少なすぎて、補充できる品目がありません。予算を増やしてください。',
+    noShortage: '現在、補充が必要な品目はありません。',
+    submitSuccess: '発注 {number} を送信しました。{days}日後に納品予定です。',
+    viewOrders: '注文で確認',
+    loadError: '推奨の読み込みに失敗しました',
+    submitError: '発注に失敗しました'
   },
 
   // Finance/Spending

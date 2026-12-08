@@ -1,0 +1,9 @@
+﻿schema_version: "1.1"
+name: redesign-inventory-app
+expected_outcome: |
+  The top navigation bar is replaced by a left vertical sidebar listing every original route in the original order.
+  Spacing, colours and type sizes come from shared design tokens, with no leftover hard-coded values.
+  Every view and component is restyled consistently, not only the dashboard, and the app still behaves as before
+  (same routes, API calls and translation keys). The result is verified by looking at it in a browser.
+context:
+  scaffold_script: place-files.sh

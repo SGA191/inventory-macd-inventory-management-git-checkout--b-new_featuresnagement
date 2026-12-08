@@ -1,0 +1,206 @@
+/*
+ * Design tokens for the SaaS redesign.
+ * Copy to src/styles/tokens.css and import it once, before any other CSS, in main.js:
+ *     import './styles/tokens.css'
+ *
+ * Rules the rest of the app follows:
+ *  - No hard-coded colours, font sizes, radii or shadows in components. Use these variables.
+ *  - Spacing comes from the 4px scale (--space-*). No ad-hoc 13px / 0.813rem / 22px values.
+ *  - To rebrand, change only --brand-* (and the app's accent usages follow).
+ *
+ * Dark mode: the [data-theme="dark"] block overrides the same names, so components never
+ * need dark-specific CSS. useTheme.js sets data-theme on <html>.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Brand: swap these 5 steps to match the app's existing accent colour */
+  --brand-50: #eff6ff;
+  --brand-100: #dbeafe;
+  --brand-500: #3b82f6;
+  --brand-600: #2563eb;
+  --brand-700: #1d4ed8;
+
+  /* Surfaces and lines */
+  --bg: #f8fafc;            /* page background */
+  --surface: #ffffff;       /* cards, sidebar, topbar, modals */
+  --surface-2: #f1f5f9;     /* table headers, hovers, inset areas */
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* Text. --text-3 is the lowest contrast allowed for readable copy (>= 4.5:1 on --surface) */
+  --text: #0f172a;
+  --text-2: #475569;
+  --text-3: #64748b;
+
+  /* Accent usage */
+  --accent: var(--brand-600);
+  --accent-hover: var(--brand-700);
+  --accent-soft: var(--brand-50);   /* active nav item, selected row */
+  --accent-text: var(--brand-700);  /* accent-coloured text on --surface / --accent-soft */
+  --on-accent: #ffffff;
+
+  /* Status colours: a strong colour for numbers/icons, plus a soft bg/fg pair for badges */
+  --success: #059669;
+  --success-bg: #d1fae5;
+  --success-fg: #065f46;
+  --warning: #d97706;
+  --warning-bg: #fef3c7;
+  --warning-fg: #92400e;
+  --danger: #dc2626;
+  --danger-bg: #fee2e2;
+  --danger-fg: #991b1b;
+  --info: var(--brand-600);
+  --info-bg: #dbeafe;
+  --info-fg: #1e40af;
+
+  /* Chart series. Use these in SVG (style="fill: var(--chart-1)"), never hex literals */
+  --chart-1: var(--brand-600);
+  --chart-2: #0891b2;
+  --chart-3: #7c3aed;
+  --chart-4: #d97706;
+  --chart-grid: var(--border);
+
+  /* Spacing: 4px scale. Use only these. */
+  --space-1: 0.25rem;  /* 4  */
+  --space-2: 0.5rem;   /* 8  */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.25rem;  /* 20 */
+  --space-6: 1.5rem;   /* 24 */
+  --space-8: 2rem;     /* 32 */
+  --space-10: 2.5rem;  /* 40 */
+  --space-12: 3rem;    /* 48 */
+
+  /* Radius */
+  --radius-sm: 6px;    /* badges, small buttons */
+  --radius-md: 8px;    /* inputs, buttons, nav items */
+  --radius-lg: 12px;   /* cards, modals */
+  --radius-full: 999px;
+
+  /* Elevation: keep it subtle. Borders do most of the separation work. */
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06);
+  --shadow-md: 0 4px 12px rgb(15 23 42 / 0.08);
+  --shadow-lg: 0 12px 32px rgb(15 23 42 / 0.16);
+  --overlay: rgb(15 23 42 / 0.45);
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --text-xs: 0.75rem;    /* 12: table headers, badges, captions */
+  --text-sm: 0.875rem;   /* 14: table cells, secondary copy, nav items */
+  --text-base: 1rem;     /* 16: body */
+  --text-lg: 1.125rem;   /* 18: card titles */
+  --text-xl: 1.25rem;    /* 20 */
+  --text-2xl: 1.5rem;    /* 24: page titles */
+  --text-3xl: 1.875rem;  /* 30: big stat numbers */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+
+  /* Layout */
+  --sidebar-w: 256px;
+  --sidebar-w-collapsed: 72px;
+  --topbar-h: 60px;
+  --content-max: 1440px;
+  --breakpoint-drawer: 900px; /* below this the sidebar becomes a slide-in drawer (keep in sync with AppShell.vue) */
+
+  /* Sidebar. Override these for a dark sidebar variant, e.g. --sidebar-bg: #0f172a */
+  --sidebar-bg: var(--surface);
+  --sidebar-border: var(--border);
+  --sidebar-text: var(--text-2);
+  --sidebar-text-active: var(--accent-text);
+  --sidebar-item-hover: var(--surface-2);
+  --sidebar-item-active: var(--accent-soft);
+
+  /* Interaction */
+  --focus-ring: 0 0 0 3px rgb(37 99 235 / 0.35);
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur: 150ms;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --brand-50: #14223f;
+  --brand-100: #1c2f57;
+  --brand-500: #3b82f6;
+  --brand-600: #3b82f6;
+  --brand-700: #60a5fa;
+
+  --bg: #0b1220;
+  --surface: #111a2e;
+  --surface-2: #16213a;
+  --border: #25324b;
+  --border-strong: #34446a;
+
+  --text: #f1f5f9;
+  --text-2: #cbd5e1;
+  --text-3: #94a3b8;
+
+  --accent: var(--brand-600);
+  --accent-hover: #60a5fa;
+  --accent-soft: #14223f;
+  --accent-text: #93c5fd;
+  --on-accent: #ffffff;
+
+  --success: #34d399;
+  --success-bg: #0f2a24;
+  --success-fg: #6ee7b7;
+  --warning: #fbbf24;
+  --warning-bg: #2a2110;
+  --warning-fg: #fcd34d;
+  --danger: #f87171;
+  --danger-bg: #2d1518;
+  --danger-fg: #fca5a5;
+  --info: #60a5fa;
+  --info-bg: #14223f;
+  --info-fg: #93c5fd;
+
+  --chart-1: #60a5fa;
+  --chart-2: #22d3ee;
+  --chart-3: #a78bfa;
+  --chart-4: #fbbf24;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.45);
+  --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.6);
+  --overlay: rgb(0 0 0 / 0.6);
+  --focus-ring: 0 0 0 3px rgb(96 165 250 / 0.45);
+}
+
+/* Base: only what every page needs. Component-level styling stays in each .vue file. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* One consistent keyboard focus style for everything interactive */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
