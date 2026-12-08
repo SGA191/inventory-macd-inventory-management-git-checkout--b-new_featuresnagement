@@ -83,6 +83,15 @@ tbody tr:hover { background: var(--surface-2); }
 ```
 Numeric columns: `text-align: right; font-variant-numeric: tabular-nums;`.
 
+The sidebar makes the content area narrower, so wide tables often scroll sideways. The last column (usually an action
+button such as "Create PO") then gets cut off at the right edge, and it looks like a bug. Prevent it:
+```css
+td.actions, th.actions { white-space: nowrap; width: 1%; }   /* keep the button whole, don't let it shrink */
+.table-container table { min-width: max-content; }            /* scroll instead of squeezing columns */
+```
+Where a long name column wraps to three lines, give it a `min-width` (about 12rem) instead of letting buttons shrink.
+Check the right edge of every table in the 1440px and 1024px screenshots.
+
 ## Badges
 
 ```css

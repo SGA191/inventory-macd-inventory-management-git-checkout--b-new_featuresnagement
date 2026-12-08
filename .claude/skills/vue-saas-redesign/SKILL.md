@@ -65,6 +65,11 @@ Copy `assets/tokens.css` to `src/styles/tokens.css` and import it as the **first
 so the redesign feels like their product, not a template. Keep `--bg/--surface/--text` neutrals unless the app has
 a deliberate non-slate palette.
 
+If the project is served by something other than Vite/webpack (a simple static server or a stand-in dev server that
+treats every non-`.vue` import as JavaScript), `import './styles/tokens.css'` in `main.js` will crash the app. In that case
+load the tokens from the top of `App.vue` instead: `<style src="./styles/tokens.css"></style>`, placed before the other
+`<style>` blocks. Both ways are standard Vue; say in the report which one you used and that it was not tested under the real build.
+
 ### 3. Build the shell
 
 Copy the layout and composable files into the project (`src/components/layout/`, `src/composables/`).
@@ -104,7 +109,10 @@ Judgement calls you will hit:
 - Modals and dropdowns that now sit behind the sidebar/top bar: raise their z-index per the order in `component-patterns.md`.
 - A custom SVG chart: switch its colours to `var(--chart-*)` and `var(--text-3)` so it works in dark mode.
 - Fixed pixel widths that assumed a full-width top bar: the content area is now narrower by the sidebar width; make tables
-  scroll inside `.table-container` rather than letting the page overflow.
+  scroll inside `.table-container` rather than letting the page overflow. Keep action buttons in the last column whole
+  (see the Tables section of `component-patterns.md`), because a button clipped at the table edge reads as a defect.
+- Bugs that already exist in the app (a component used but never imported, labels with missing values, doubled signs,
+  odd chart labels): do **not** fix them, since behaviour is frozen. Keep a list for the report.
 
 ### 5. Verify
 
@@ -115,4 +123,6 @@ run the build or a browser, say so plainly in your report instead of claiming it
 ### 6. Report
 
 Summarise for the user in plain language: what changed, which views were restyled, how you verified it, anything you could
-not verify, the judgement calls, and any translation keys or follow-ups. Mention bugs you noticed but deliberately left alone.
+not verify, the judgement calls, and any translation keys or follow-ups. Add a short "Existing bugs left alone" list
+with the bugs you noticed and deliberately did not fix. New translations you wrote yourself (for example Japanese
+accessibility labels) need a native-speaker review; say so.
