@@ -6,6 +6,7 @@ export default {
     orders: 'Orders',
     finance: 'Finance',
     demandForecast: 'Demand Forecast',
+    restocking: 'Restocking',
     companyName: 'Catalyst Components',
     subtitle: 'Inventory Management System'
   },
@@ -112,6 +113,16 @@ export default {
     onTimeDelivery: 'On-Time Delivery',
     itemsCount: '{count} items',
     quantity: 'Qty',
+    submitted: {
+      title: 'Submitted Orders',
+      description: 'Restocking orders placed from the Restocking tab',
+      empty: 'No restocking orders have been submitted yet',
+      loadError: 'Failed to load submitted orders',
+      submittedOn: 'Submitted',
+      statusLabel: 'Submitted',
+      leadTime: 'Lead Time',
+      days: '{count} days'
+    },
     table: {
       orderNumber: 'Order Number',
       orderId: 'Order ID',
@@ -127,6 +138,45 @@ export default {
       expectedDelivery: 'Expected Delivery',
       actualDelivery: 'Actual Delivery'
     }
+  },
+
+  // Restocking
+  restocking: {
+    title: 'Restocking',
+    description: 'Set a budget and get restock recommendations based on the demand forecast',
+    budgetTitle: 'Available Budget',
+    budgetHint: 'Items are ranked by forecast trend and shortage, then funded in that order until the budget runs out.',
+    tiles: {
+      budget: 'Budget',
+      spent: 'Recommended Spend',
+      remaining: 'Remaining',
+      leadTime: 'Order Lead Time'
+    },
+    recommendations: 'Recommended Items',
+    table: {
+      item: 'Item',
+      trend: 'Trend',
+      forecast: 'Forecast Demand',
+      stock: 'In Stock',
+      shortage: 'Shortage',
+      quantity: 'Order Qty',
+      unitCost: 'Unit Cost',
+      lineTotal: 'Line Total',
+      leadTime: 'Lead Time',
+      supplier: 'Supplier',
+      funding: 'Funding'
+    },
+    full: 'Full',
+    partial: 'Partial',
+    days: '{count} days',
+    placeOrder: 'Place Order',
+    placingOrder: 'Placing order...',
+    empty: 'The budget is too low to fund any item. Increase it to see recommendations.',
+    noShortage: 'No items currently need restocking.',
+    submitSuccess: 'Order {number} submitted. Expected delivery in {days} days.',
+    viewOrders: 'View in Orders',
+    loadError: 'Failed to load recommendations',
+    submitError: 'Failed to place order'
   },
 
   // Finance/Spending

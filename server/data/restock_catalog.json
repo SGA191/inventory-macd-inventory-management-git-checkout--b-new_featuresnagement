@@ -1,0 +1,11 @@
+[
+  {"sku": "WDG-001", "item_name": "Industrial Widget Type A", "unit_cost": 24.99, "stock_on_hand": 275, "supplier": "Apex Components", "lead_time_days": 7},
+  {"sku": "BRG-102", "item_name": "Steel Bearing Assembly", "unit_cost": 89.50, "stock_on_hand": 148, "supplier": "Northwind Bearings", "lead_time_days": 10},
+  {"sku": "GSK-203", "item_name": "High-Temperature Gasket", "unit_cost": 12.75, "stock_on_hand": 420, "supplier": "Sealtech Supply", "lead_time_days": 5},
+  {"sku": "MTR-304", "item_name": "Electric Motor 5HP", "unit_cost": 445.00, "stock_on_hand": 35, "supplier": "Voltline Motors", "lead_time_days": 14},
+  {"sku": "FLT-405", "item_name": "Oil Filter Cartridge", "unit_cost": 8.25, "stock_on_hand": 850, "supplier": "CleanFlow Industrial", "lead_time_days": 4},
+  {"sku": "VLV-506", "item_name": "Pressure Relief Valve", "unit_cost": 156.00, "stock_on_hand": 100, "supplier": "Meridian Valve Co", "lead_time_days": 9},
+  {"sku": "PSU-501", "item_name": "5V 10A Switching Power Supply", "unit_cost": 18.99, "stock_on_hand": 420, "supplier": "Brightwave Power", "lead_time_days": 6},
+  {"sku": "SNR-420", "item_name": "Temperature Sensor Module", "unit_cost": 34.50, "stock_on_hand": 170, "supplier": "Senseco Electronics", "lead_time_days": 8},
+  {"sku": "CTL-330", "item_name": "Logic Controller Board", "unit_cost": 125.00, "stock_on_hand": 90, "supplier": "Logica Systems", "lead_time_days": 12}
+]
